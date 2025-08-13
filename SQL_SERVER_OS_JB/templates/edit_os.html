@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mt-4">
+    <div class="card-header">
+        <h1 class="card-title">Editar Ordem de Serviço</h1>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('edit_os', id=order['id']) }}" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.name.label }}<br>
+                {{ form.name(class="form-control") }}
+            </div>
+            <div class="form-group">
+                <label class="form-control-label subtitle">Número do Contrato</label>
+                {{ form.numero_contrato(class="form-control") }} <!-- Adicione esta linha -->
+            </div>
+            <div class="form-group">
+                {{ form.file.label(text="OS em PDF") }}<br>
+                {{ form.file(class="form-control-file") }}
+            </div>
+            <div class="form-group">
+                {{ form.materiais_file.label(text="Arquivo de Materiais") }}<br>
+                {{ form.materiais_file(class="form-control-file") }}
+            </div>
+            <div class="form-group">
+                {{ form.additional_file.label(text="Arquivo Adicional") }}<br>
+                {{ form.additional_file(class="form-control-file") }}
+            </div>
+            <div class="form-group">
+                {{ form.additional_file_title.label(text="Título do Arquivo Adicional") }}<br>
+                {{ form.additional_file_title(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.pipedrive_link.label(text="Link do Pipedrive") }}<br>
+                {{ form.pipedrive_link(class="form-control", value="") }}
+            </div>
+
+            <div class="form-group">
+                <label for="errata_reason">Errata:</label><br>
+                <textarea class="form-control" id="errata_reason" name="errata_reason"
+                    rows="3">{{ form.errata_reason.data }}</textarea>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-6">
+                    <!-- Vale Transporte -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Vale Transporte</label>
+                        {{ form.vale_transporte(class="form-control") }}
+                    </div>
+                    <!-- Material -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Material</label>
+                        {{ form.material(class="form-control") }}
+                    </div>
+                    <!-- Equipamento -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Equipamento</label>
+                        {{ form.equipamento(class="form-control") }}
+                    </div>
+                    <!-- Cartão Produtividade -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Cartão Produtividade</label>
+                        {{ form.cartao_produtividade(class="form-control") }}
+                    </div>
+                    <!-- Empresa enquadra no Simples Nacional -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Empresa enquadra no Simples Nacional?</label>
+                        {{ form.empresa_simples(class="form-control") }}
+                    </div>
+                    <!-- Empresa retém o ISSQN -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Empresa retém o ISSQN?</label>
+                        {{ form.retencao_issqn(class="form-control") }}
+                    </div>
+
+                                        <div class="form-group">
+                        <div class="field-separator">
+                            <label class="form-control-label subtitle">Setores</label>
+                            <button type="button" id="select-all" class="btn btn-secondary btn-sm mb-2">Selecionar
+                                Todos</button>
+                            <button type="button" id="deselect-all" class="btn btn-secondary btn-sm mb-2">Desmarcar
+                                Todos</button>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        {{ form.rh(class="form-check-input sector-input") }}
+                                        {{ form.rh.label(class="form-check-label sector-label") }}
+                                    </div>
+                                    <div class="form-check">
+                                        {{ form.semst(class="form-check-input sector-input") }}
+                                        {{ form.semst.label(class="form-check-label sector-label") }}
+                                    </div>
+                                    <div class="form-check">
+                                        {{ form.comercial(class="form-check-input sector-input") }}
+                                        {{ form.comercial.label(class="form-check-label sector-label") }}
+                                    </div>
+                                    <div class="form-check">
+                                        {{ form.financeiro(class="form-check-input sector-input") }}
+                                        {{ form.financeiro.label(class="form-check-label sector-label") }}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        {{ form.suprimentos(class="form-check-input sector-input") }}
+                                        {{ form.suprimentos.label(class="form-check-label sector-label") }}
+                                    </div>
+                                    <div class="form-check">
+                                        {{ form.contabilidade(class="form-check-input sector-input") }}
+                                        {{ form.contabilidade.label(class="form-check-label sector-label") }}
+                                    </div>
+                                    <div class="form-check">
+                                        {{ form.operacional(class="form-check-input sector-input") }}
+                                        {{ form.operacional.label(class="form-check-label sector-label") }}
+                                    </div>
+                                    <div class="form-check">
+                                        {{ form.dp(class="form-check-input sector-input") }}
+                                        {{ form.dp.label(class="form-check-label sector-label") }}
+                                    </div>
+                                    <div class="form-check">
+                                        {{ form.ti(class="form-check-input sector-input") }}
+                                        {{ form.ti.label(class="form-check-label sector-label") }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <!-- Contratar Funcionário Próprio -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Contratar Funcionário Próprio</label>
+                        {{ form.contratar_funcionario_proprio(class="form-control") }}
+                    </div>
+                    <!-- Cesta Básica -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Cesta Básica</label>
+                        {{ form.cesta_basica(class="form-control") }}
+                    </div>
+                    <!-- Cartão Combustível -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Cartão Combustível</label>
+                        {{ form.cartao_combustivel(class="form-control") }}
+                    </div>
+                    <!-- Plano de Saúde -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Plano de Saúde</label>
+                        {{ form.plano_saude(class="form-control") }}
+                    </div>
+                    <!-- Administradora -->
+                    <div class="form-group">
+                        <label class="form-control-label subtitle">Tem Administradora?</label>
+                        {{ form.administradora(class="form-control", id="administradora") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.administradora_nome.label(text="Nome da Administradora") }}<br>
+                        {{ form.administradora_nome(class="form-control", placeholder="Digite o nome da administradora")
+                        }}
+                    </div>
+                    <!-- E-mail para envio de faturamento -->
+                    <div class="form-group">
+                        {{ form.email_faturamento.label(text="E-mail para Envio de Faturamento") }}<br>
+                        {{ form.email_faturamento(class="form-control") }}
+                    </div>
+                    <!-- Responsável pelo Financeiro -->
+                    <div class="form-group">
+                        {{ form.responsavel_financeiro.label(text="Responsável pelo Financeiro") }}<br>
+                        {{ form.responsavel_financeiro(class="form-control") }}
+                    </div>
+                    <!-- Telefone do Departamento Financeiro -->
+                    <div class="form-group">
+                        {{ form.telefone_financeiro.label(text="Telefone do Departamento Financeiro") }}<br>
+                        {{ form.telefone_financeiro(class="form-control") }}
+                    </div>
+                    <div class="form-group">
+                        <label for="data_implantacao">Data da Implantação</label>
+                        <input type="date" class="form-control" id="data_implantacao" name="data_implantacao"
+                            value="{{ form.data_implantacao.data }}">
+                    </div>
+
+
+
+
+
+                </div>
+            </div>
+
+            <div class="form-group text-center">
+                <button type="submit" class="btn btn-primary custom-button">Salvar</button>
+                <a href="{{ url_for('view_os', id=order['id']) }}" class="btn btn-secondary custom-button">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .field-separator {
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        background-color: #f9f9f9;
+        flex: 1 1 45%;
+    }
+
+    .subtitle {
+        font-size: 1.25rem;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .custom-button {
+        outline: none;
+        margin-top: 15px;
+    }
+
+    .custom-button:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+    .small-btn {
+        font-size: 0.9rem;
+    }
+</style>
+
+<script>
+    function handleAdministradoraField() {
+        const administradora = document.getElementById('administradora');
+        const administradoraNome = document.querySelector('input[name="administradora_nome"]');
+
+        administradora.addEventListener('change', function () {
+            if (administradora.value === 'sim') {
+                administradoraNome.disabled = false;
+            } else {
+                administradoraNome.disabled = true;
+                administradoraNome.value = '';
+            }
+        });
+
+        if (administradora.value === 'sim') {
+            administradoraNome.disabled = false;
+        } else {
+            administradoraNome.disabled = true;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', handleAdministradoraField);
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-center my-4">Notificações</h1>
+<div class="mt-4 d-flex justify-content-end">
+    <a href="{{ url_for('clear_read_notifications') }}" class="btn btn-danger">Limpar notificações lidas</a>
+</div>
+<ul class="list-group" id="notifications-list">
+    {% include 'partials/_notifications.html' %}
+</ul>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        function fetchNotifications() {
+            fetch("{{ url_for('notifications') }}", { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('notifications-list').innerHTML = data;
+                });
+        }
+
+        function fetchUnreadNotificationsCount() {
+            fetch("{{ url_for('unread_notifications_count') }}", { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(response => response.json())
+                .then(data => {
+                    const notificationCountElement = document.querySelector('.notification-count');
+                    if (notificationCountElement) {
+                        notificationCountElement.textContent = data.count;
+                    }
+                });
+        }
+
+        setInterval(fetchNotifications, 5000);
+        setInterval(fetchUnreadNotificationsCount, 5000);
+    });
+</script>
+{% endblock %}

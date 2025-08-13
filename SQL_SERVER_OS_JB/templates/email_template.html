@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificação de Ordem de Serviço</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header,
+        .content,
+        .footer {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .content p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #333333;
+            margin: 15px 0;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #777777;
+            margin-top: 20px;
+            border-top: 1px solid #dddddd;
+            padding-top: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 15px 25px;
+            margin: 20px 0;
+            color: #ffffff;
+            background-color: #dc3545;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0"
+        style="background-color: #f4f4f4; margin: 0; padding: 20px 0;">
+        <tr>
+            <td align="center">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                    style="max-width: 600px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
+                    <tr>
+                        <td align="center" class="header"
+                            style="text-align: center; padding: 20px 0; border-bottom: 1px solid #dddddd;">
+                            <img src="cid:logoemail" alt="Logo" width="150" style="width: 150px; height: auto; display: block; margin: 0 auto;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" class="content" style="text-align: center; padding: 20px;">
+                            <p>Olá, {{ username }}.</p>
+                            {% if tipo == 'observacao' %}
+                            <p>A ordem de serviço <strong>{{ os_name }}</strong> recebeu uma nova observação do setor
+                                <strong>{{ setor_nome }}</strong>: <em>{{ observation }}</em>.
+                            </p>
+                            {% elif tipo == 'criada' %}
+                            <p>A ordem de serviço <strong>{{ os_name }}</strong> foi criada. Acesse pelo botão abaixo.
+                            </p>
+                            {% elif tipo == 'cancelada' %}
+                            <p style="color: #dc3545; font-weight: bold;">A ordem de serviço <strong>{{ os_name }}</strong> foi <u>cancelada</u>.</p>
+                            <p><strong>Motivo do cancelamento:</strong> <em>{{ motivo_cancelamento }}</em></p>
+                            {% elif tipo == 'errata' %}
+                            <p style="color: #007bff; font-weight: bold;">A ordem de serviço <strong>{{ os_name }}</strong> foi <u>editada (ERRATA)</u>.</p>
+                            <p><strong>Motivo da errata:</strong> <em>{{ motivo_errata }}</em></p>
+                            {% if campos_alterados %}
+                            <p><strong>Campos alterados:</strong></p>
+                            <ul style="text-align: left; display: inline-block;">
+                                {% for campo in campos_alterados %}
+                                <li>{{ campo }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                            {% endif %}
+
+                            {% if os_id %}
+                            <p style="margin-top: 20px; font-size: 18px; font-weight: bold; color: #000;">OS: {{ os_name
+                                }}</p>
+                                <a href="{{ host_url }}/view/{{ os_id }}"
+                                style="display: inline-block; padding: 15px 25px; margin: 20px 0; color: #ffffff; background-color: #dc3545; text-decoration: none; border-radius: 5px; font-weight: bold;">
+                                Visualizar OS
+                            </a>
+                            {% endif %}
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" class="footer"
+                            style="text-align: center; font-size: 12px; color: #777777; margin-top: 20px; border-top: 1px solid #dddddd; padding-top: 20px;">
+                            <p>&copy; {{ current_year }} JB CONSERVADORA. Todos os direitos reservados.</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

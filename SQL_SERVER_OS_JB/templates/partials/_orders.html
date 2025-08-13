@@ -1,0 +1,104 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <label for="osFilter">Filtrar OS:</label>
+    <select id="osFilter" name="osFilter" class="form-select" style="width: 200px;" onchange="filtrarOS()">
+      <option value="todas">Todas</option>
+      <option value="aceitas">Aceitas Individuais</option>
+      <option value="pendentes">Pendentes Individuais</option>
+    </select>
+  </div>
+  <div>
+    <a href="{{ url_for('download_os_report') }}" class="btn btn-primary">Baixar Relatório de OS Pendentes</a>
+  </div>
+</div>
+
+<!-- Aqui começa a listagem das ordens de serviço -->
+<div class="list-group">
+  {% for order in orders %}
+    <div class="list-group-item" data-status="{% if order['user_status'] == 'ACEITA' %}aceita{% else %}pendente{% endif %}">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h5><i class="fas fa-file-alt"></i> {{ order['name'] }}</h5>
+          <p class="mb-1">
+            <i class="fas fa-user"></i> {{ order['username'] }}<br>
+            <i class="fas fa-users"></i> {{ order['sectors'] }}<br>
+            <i class="fas fa-calendar-alt"></i> {{ order['created_at'] }}<br>
+            <i class="fas fa-info-circle"></i> Status: 
+            {% if order['pending_count'] == 0 %}
+                ACEITA
+            {% else %}
+                PENDENTE
+            {% endif %}
+            <br>
+            <i class="fas fa-user-check"></i> Aceites: {{ order['total_count'] - order['pending_count'] }}/{{ order['total_count'] }}<br>
+            <i class="fas fa-check-circle"></i> Sua situação:
+            {% if order['user_status'] == 'ACEITA' %}
+                ACEITA
+            {% else %}
+                PENDENTE
+            {% endif %}
+          </p>
+        </div>
+        <a href="{{ url_for('view_os', id=order['id']) }}" class="btn btn-primary">
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<script>
+function filtrarOS() {
+    var filterValue = document.getElementById('osFilter').value;
+
+    // Salva o valor no Local Storage
+    localStorage.setItem('osFilterValue', filterValue);
+
+    // Seleciona todos os itens de OS
+    var orders = document.querySelectorAll('.list-group-item');
+
+    // Aplica o filtro
+    orders.forEach(function(order) {
+        var status = order.getAttribute('data-status');
+
+        if (filterValue === 'todas') {
+            order.style.display = 'block'; // Mostra todas as OS
+        } else if (filterValue === 'aceitas' && status === 'aceita') {
+            order.style.display = 'block'; // Mostra apenas as aceitas
+        } else if (filterValue === 'pendentes' && status === 'pendente') {
+            order.style.display = 'block'; // Mostra apenas as pendentes
+        } else {
+            order.style.display = 'none'; // Esconde as OS que não correspondem ao filtro
+        }
+    });
+}
+
+// Função para restaurar o filtro ao carregar a página
+function restaurarFiltro() {
+    var savedFilter = localStorage.getItem('osFilterValue');
+    
+    if (savedFilter) {
+        var currentFilter = document.getElementById('osFilter').value;
+        
+        // Aplica o filtro somente se ele for diferente
+        if (currentFilter !== savedFilter) {
+            document.getElementById('osFilter').value = savedFilter;
+            filtrarOS(); // Reaplica o filtro
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    restaurarFiltro(); // Aplica o filtro ao carregar a página
+});
+
+// Caso existam atualizações AJAX ou WebSocket, restaure o filtro após cada atualização
+document.addEventListener('ajaxComplete', function() {
+    restaurarFiltro();
+});
+
+// Verificação periódica no scroll da página
+window.addEventListener('scroll', function() {
+    restaurarFiltro();
+});
+</script>

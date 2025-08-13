@@ -1,0 +1,177 @@
+[2025-02-04 17:32:46,740] INFO in app: Iniciando a aplicação
+[2025-02-04 17:32:46,826] INFO in app: Verificação de inicialização completa.
+INFO:app:Verificação de inicialização completa.
+[2025-02-04 17:32:46,952] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+E:\SQL SERVER - PROGRAMA OS - JB\myenv\Lib\site-packages\flask\sessions.py:228: UserWarning: The session cookie domain is an IP address. This may not work as intended in some browsers. Add an entry to your hosts file, for example "localhost.localdomain", and use that instead.
+  warnings.warn(
+[2025-02-04 17:32:47,010] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:32:47,055] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:33:07,231] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:33:32,312] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.
+[2025-02-04 17:33:45,337] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:33:45,396] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:33:45,447] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:34:00,056] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:34:03,056] INFO in app: Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_MRV_-_CO_-_LUGGO_BURITIS_-_5_asg_1_insalu._40_-_BERNARDO_-_20-02-25.pdf
+INFO:app:Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_MRV_-_CO_-_LUGGO_BURITIS_-_5_asg_1_insalu._40_-_BERNARDO_-_20-02-25.pdf
+[2025-02-04 17:34:03,066] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:34:03,176] INFO in app: Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_MRV_-_CO_-_LUGGO_BURITIS_-_5_asg_1_insalu._40_-_BERNARDO_-_20-02-25.pdf
+INFO:app:Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_MRV_-_CO_-_LUGGO_BURITIS_-_5_asg_1_insalu._40_-_BERNARDO_-_20-02-25.pdf
+[2025-02-04 17:34:07,235] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:34:13,231] INFO in app: Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_1517-25p_RES_DI_ROMA_-_1_asg_44_c_ac_-_renov_-_01-01-25.pdf
+INFO:app:Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_1517-25p_RES_DI_ROMA_-_1_asg_44_c_ac_-_renov_-_01-01-25.pdf
+[2025-02-04 17:34:13,240] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:34:13,333] INFO in app: Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_1517-25p_RES_DI_ROMA_-_1_asg_44_c_ac_-_renov_-_01-01-25.pdf
+INFO:app:Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_1517-25p_RES_DI_ROMA_-_1_asg_44_c_ac_-_renov_-_01-01-25.pdf
+[2025-02-04 17:34:18,340] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:34:18,342] INFO in app: Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_CEI-SERVICOS_DE_ENGENHARIA_-1asg_44h_seg_sex_-_Temporario_-_LUCIANO_-_03-02-25_a_11-02-25.pdf
+INFO:app:Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_CEI-SERVICOS_DE_ENGENHARIA_-1asg_44h_seg_sex_-_Temporario_-_LUCIANO_-_03-02-25_a_11-02-25.pdf
+[2025-02-04 17:34:18,590] INFO in app: Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_CEI-SERVICOS_DE_ENGENHARIA_-1asg_44h_seg_sex_-_Temporario_-_LUCIANO_-_03-02-25_a_11-02-25.pdf
+INFO:app:Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_CEI-SERVICOS_DE_ENGENHARIA_-1asg_44h_seg_sex_-_Temporario_-_LUCIANO_-_03-02-25_a_11-02-25.pdf
+[2025-02-04 17:34:22,891] INFO in app: Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_CEI-SERVICOS_DE_ENGENHARIA_-1asg_44h_seg_sex_-_Temporario_-_LUCIANO_-_03-02-25_a_11-02-25.pdf
+[2025-02-04 17:34:22,891] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_CEI-SERVICOS_DE_ENGENHARIA_-1asg_44h_seg_sex_-_Temporario_-_LUCIANO_-_03-02-25_a_11-02-25.pdf
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:34:22,926] INFO in app: Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_CEI-SERVICOS_DE_ENGENHARIA_-1asg_44h_seg_sex_-_Temporario_-_LUCIANO_-_03-02-25_a_11-02-25.pdf
+INFO:app:Tentando acessar: E:\SQL SERVER - PROGRAMA OS - JB\static\uploads\OS_CT_4831-25p_CEI-SERVICOS_DE_ENGENHARIA_-1asg_44h_seg_sex_-_Temporario_-_LUCIANO_-_03-02-25_a_11-02-25.pdf
+[2025-02-04 17:34:32,329] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.
+[2025-02-04 17:34:45,338] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:34:45,395] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:34:45,447] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:34:49,539] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:34:51,182] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:35:01,198] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:35:07,243] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:35:11,183] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:35:21,751] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:35:31,739] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:35:32,334] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.
+[2025-02-04 17:35:41,618] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:35:45,347] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:35:45,402] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:35:45,456] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:35:51,743] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:36:01,194] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:36:07,238] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:36:11,187] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:36:21,188] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:36:31,744] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:36:32,316] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.
+[2025-02-04 17:36:41,728] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:36:45,361] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:36:45,418] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:36:45,464] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:36:47,995] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:36:51,742] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:36:58,004] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:37:01,735] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:37:08,020] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:37:11,727] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:37:18,229] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:37:21,730] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:37:28,233] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:37:32,309] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.
+[2025-02-04 17:37:38,248] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:37:45,343] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:37:45,401] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:37:45,449] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:37:48,229] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:37:54,745] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:37:58,220] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:38:08,234] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:38:32,312] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.
+[2025-02-04 17:38:45,346] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:38:45,393] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:38:45,440] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:38:54,734] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:39:07,245] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:39:32,326] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.
+[2025-02-04 17:39:45,337] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:39:45,385] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:39:45,427] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:39:54,721] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:40:07,389] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:40:32,329] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.
+[2025-02-04 17:40:45,350] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:40:45,397] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:40:45,445] INFO in app: Notificações carregadas para o usuário 41: 49 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 41: 49 notificações encontradas.
+[2025-02-04 17:40:54,727] INFO in app: Notificações carregadas para o usuário 6: 0 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 6: 0 notificações encontradas.
+[2025-02-04 17:41:07,228] INFO in app: Notificações carregadas para o usuário 81: 189 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 81: 189 notificações encontradas.
+[2025-02-04 17:41:32,326] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.

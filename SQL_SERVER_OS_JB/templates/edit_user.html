@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="text-center">Editar Informações do Usuário</h1>
+  <form method="POST" class="form-horizontal">
+    <div class="form-group">
+      <label for="username" class="form-control-label">Username</label>
+      <input type="text" class="form-control" id="username" name="username" value="{{ user[1] }}" required>
+    </div>
+    <div class="form-group">
+      <label for="email" class="form-control-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" value="{{ user[3] }}" required>
+    </div>
+    <div class="form-group">
+      <label for="phone" class="form-control-label">Phone</label>
+      <input type="text" class="form-control" id="phone" name="phone" value="{{ user[4] }}" required>
+    </div>
+    <div class="form-group">
+      <label for="sector" class="form-control-label">Sector</label>
+      <select class="form-control" id="sector" name="sector" required>
+        <option value="RH" {% if user[5] == 'RH' %}selected{% endif %}>RH</option>
+        <option value="SEMST" {% if user[5] == 'SEMST' %}selected{% endif %}>SEMST</option>
+        <option value="COMERCIAL" {% if user[5] == 'COMERCIAL' %}selected{% endif %}>COMERCIAL</option>
+        <option value="FINANCEIRO" {% if user[5] == 'FINANCEIRO' %}selected{% endif %}>FINANCEIRO</option>
+        <option value="SUPRIMENTOS" {% if user[5] == 'SUPRIMENTOS' %}selected{% endif %}>SUPRIMENTOS</option>
+        <option value="OPERACIONAL" {% if user[5] == 'OPERACIONAL' %}selected{% endif %}>OPERACIONAL</option>
+        <option value="DP" {% if user[5] == 'DP' %}selected{% endif %}>DP</option>
+        <option value="RECEPÇÃO" {% if user[5] == 'RECEPÇÃO' %}selected{% endif %}>RECEPÇÃO</option>
+        <option value="TI" {% if user[5] == 'TI' %}selected{% endif %}>TI</option>
+        <option value="CONTABILIDADE" {% if user[5] == 'CONTABILIDADE' %}selected{% endif %}>CONTABILIDADE</option>
+        <option value="DIRETORIA" {% if user[5] == 'DIRETORIA' %}selected{% endif %}>DIRETORIA</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="password" class="form-control-label">Nova Senha</label>
+      <input type="password" class="form-control" id="password" name="password">
+      <small class="form-text text-muted">Deixe em branco para manter a senha atual.</small>
+    </div>
+    <div class="form-group">
+      <label for="is_viewer" class="form-control-label">Visualizador</label>
+      <input type="checkbox" id="is_viewer" name="is_viewer" {% if user[6] %}checked{% endif %}>
+    </div>
+    <div class="form-group">
+      <label for="ativo" class="form-control-label">Ativo</label>
+      <input type="checkbox" id="ativo" name="ativo" {% if user[7] == 0 %}checked{% endif %}>
+      <small class="form-text text-muted">Desmarque para tornar o usuário inativo.</small>
+    </div>    
+    <div class="form-group text-center">
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <a href="{{ url_for('manage') }}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+
+  <!-- Modal de confirmação para tornar usuário inativo -->
+  <div class="modal fade" id="inactivateModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalLabel">Confirmar Inativação</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          Tem certeza de que deseja tornar este usuário inativo? Isso removerá as ordens de serviço pendentes atribuídas a ele, mas manterá as OS já aceitas.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="confirmInactivation">Confirmar Inativação</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const ativoCheckbox = document.getElementById('ativo');
+      const form = document.querySelector('form');
+      const modal = new bootstrap.Modal(document.getElementById('inactivateModal'));
+      const confirmButton = document.getElementById('confirmInactivation');
+
+      // Verificar estado inicial ao carregar a página
+      let wasInitiallyActive = ativoCheckbox.checked;
+
+      // Evento de confirmação de inativação
+      confirmButton.addEventListener('click', function () {
+        form.submit();  // Submete o formulário após confirmação
+      });
+
+      // Evento ao alterar o checkbox de ativo/inativo
+      ativoCheckbox.addEventListener('change', function () {
+        if (!ativoCheckbox.checked && wasInitiallyActive) {
+          modal.show();  // Exibir modal somente quando está sendo inativado
+        } else {
+          form.submit();  // Enviar o formulário imediatamente se estiver sendo ativado
+        }
+      });
+    });
+  </script>
+{% endblock %}

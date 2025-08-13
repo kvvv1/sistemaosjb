@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Ordens de Serviço</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/icon.png') }}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <style>
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #ffffff;
+            color: #273842;
+            z-index: 1000;
+            padding: 10px 0;
+            font-weight: bold;
+        }
+
+        .navbar .navbar-left,
+        .navbar .navbar-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .navbar-left {
+            flex: 1;
+            justify-content: flex-start;
+        }
+
+        .navbar .navbar-right {
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .navbar .menu-item {
+            margin-left: 15px;
+            color: #273842;
+            text-decoration: none;
+        }
+
+        .navbar .menu-item:hover {
+            background-color: #273842;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .logo-container {
+            position: absolute;
+            top: 100%;
+            left: 52%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: auto;
+        }
+
+        .logo-container::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 70px;
+            border: 5px solid #273842;
+            border-top: none;
+            border-bottom-left-radius: 75px;
+            border-bottom-right-radius: 75px;
+            top: 56px;
+            left: -6%;
+            background-color: #ffffff;
+            z-index: -1;
+        }
+
+        .logo {
+            position: relative;
+            left: 8px;
+            width: 60%;
+        }
+
+        body {
+            font-family: 'Comfortaa', sans-serif;
+        }
+
+        .full-width-content {
+            padding: 20px;
+            margin-top: 70px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .table-container .table {
+            width: 100%;
+            table-layout: auto;
+        }
+
+        .os-name-column {
+            min-width: 250px;
+        }
+
+        .created-at-column {
+            min-width: 150px;
+        }
+
+        .sectors-column {
+            white-space: pre-wrap;
+        }
+
+        .advanced-filters .form-group {
+            margin-bottom: 10px;
+        }
+
+        .filter-summary {
+            margin-top: 10px;
+        }
+
+        .collapse-btn {
+            cursor: pointer;
+            color: #007bff;
+            font-weight: bold;
+            margin-top: 5px;
+            display: inline-block;
+            font-size: 0.9rem;
+            padding: 2px 5px;
+            border: none;
+            background: none;
+        }
+
+        .collapse-content {
+            padding: 10px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 10px;
+            }
+
+            .navbar .navbar-left,
+            .navbar .navbar-right {
+                flex: 1 1 100%;
+                justify-content: center;
+            }
+
+            .logo-container {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% if request.endpoint != 'login' %}
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="navbar-left">
+                <a href="{{ url_for('index') }}" class="menu-item">Home</a>
+                {% if current_user.is_authenticated %}
+                {% if current_user.sector in ['COMERCIAL', 'ADMIN'] %}
+                <a href="{{ url_for('create_os') }}" class="menu-item">Enviar OS</a>
+                {% endif %}
+                <a href="{{ url_for('history') }}" class="menu-item">Histórico</a>
+                <a href="{{ url_for('guide') }}" class="menu-item">Guia Informativo</a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="menu-item">Login</a>
+                {% endif %}
+            </div>
+            <div class="logo-container mx-auto d-none d-lg-block">
+                <img src="https://jbconservadora.com.br/wp-content/uploads/2020/09/logo-final-jb.png"
+                    alt="JB Conservadora | Portaria Social | Terceirização | BH-MG" class="logo">
+            </div>
+            <div class="navbar-right">
+                {% if current_user.is_authenticated and current_user.sector == 'ADMIN' %}
+                <a href="{{ url_for('manage') }}" class="menu-item">Gerenciamento</a>
+                {% endif %}
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('notifications') }}" class="menu-item mr-3">
+                    <i class="fas fa-bell"></i> Notificações
+                    {% if g.unread_notifications_count > 0 %}
+                    <span id="notification-badge" class="badge badge-danger">{{ g.unread_notifications_count }}</span>
+                    {% endif %}
+                </a>
+                <a class="menu-item">{{ current_user.username }}</a>
+                <a href="{{ url_for('logout') }}" class="menu-item">Logout</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+    <div class="full-width-content">
+        <h1 class="text-center my-4">Histórico de Ordens de Serviço</h1>
+
+        <form method="GET" action="{{ url_for('history') }}" class="form-inline justify-content-center mb-4"
+            id="basic-filters-form">
+            <div class="form-group mx-2">
+                <label for="search" class="sr-only">Buscar por Nome</label>
+                <input type="text" class="form-control" id="search" name="search" placeholder="Digite o nome da OS..."
+                    value="{{ request.args.get('search', '') }}">
+            </div>
+            <div class="form-group mx-2">
+                <label for="filter_by_creator" class="sr-only">Filtrar por Criador</label>
+                <select class="form-control" id="filter_by_creator" name="filter_by_creator">
+                    <option value="">Criador</option>
+                    <option value="aline.cotta" {% if request.args.get('filter_by_creator')=='aline.cotta' %}selected{%
+                        endif %}>Aline Cotta</option>
+                    <option value="shirley.santos" {% if request.args.get('filter_by_creator')=='shirley.santos'
+                        %}selected{% endif %}>Shirley Santos</option>
+                </select>
+            </div>
+            <div class="form-group mx-2">
+                <label for="filter_year" class="sr-only">Ano</label>
+                <select class="form-control" id="filter_year" name="filter_year">
+                    <option value="">Ano</option>
+                    {% for year in range(2020, 2025) %}
+                    <option value="{{ year }}" {% if request.args.get('filter_year')==year|string %}selected{% endif %}>
+                        {{ year }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group mx-2">
+                <label for="filter_month" class="sr-only">Mês</label>
+                <select class="form-control" id="filter_month" name="filter_month">
+                    <option value="">Mês</option>
+                    {% for month in range(1, 13) %}
+                    <option value="{{ month }}" {% if request.args.get('filter_month')==month|string %}selected{% endif
+                        %}>{{ '%02d' % month }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group mx-2">
+                <label for="filter_status" class="sr-only">Status</label>
+                <select class="form-control" id="filter_status" name="filter_status">
+                    <option value="">Status</option>
+                    <option value="PENDENTE" {% if request.args.get('filter_status')=='PENDENTE' %}selected{% endif %}>
+                        PENDENTE</option>
+                    <option value="FINALIZADO" {% if request.args.get('filter_status')=='FINALIZADO' %}selected{% endif
+                        %}>FINALIZADO</option>
+                    <option value="CANCELADO" {% if request.args.get('filter_status')=='CANCELADO' %}selected{% endif
+                        %}>CANCELADO</option>
+                </select>
+            </div>
+            <div class="form-group mx-2">
+                <label for="order_by_date" class="sr-only">Ordenar por Data</label>
+                <select class="form-control" id="order_by_date" name="order_by_date">
+                    <option value="desc" {% if request.args.get('order_by_date')=='desc' %}selected{% endif %}>Mais
+                        Recentes Primeiro</option>
+                    <option value="asc" {% if request.args.get('order_by_date')=='asc' %}selected{% endif %}>Mais
+                        Antigas Primeiro</option>
+                </select>
+            </div>
+        </form>
+
+        <div class="filter-buttons">
+            <button type="button" class="btn btn-primary mx-2" id="apply-filters">Filtrar</button>
+            <button type="button" class="btn btn-warning mx-2" id="clear-filters">Limpar Filtros</button>
+            <button type="button" class="btn btn-secondary mx-2" id="toggle-advanced-filters">Filtros Avançados</button>
+        </div>
+
+
+        <div id="advanced-filters" class="advanced-filters" style="display: none;">
+            <form method="GET" action="{{ url_for('history') }}" class="form-inline justify-content-center mb-4"
+                id="advanced-filters-form">
+                {% set advanced_filters = [
+                ('Vale Transporte', 'filter_vale_transporte', [
+                ('1 para ir e 1 para voltar', '1 para ir e 1 para voltar'),
+                ('1 para ir integral e 1 para voltar', '1 para ir integral e 1 para voltar'),
+                ('2 para ir e 2 para voltar', '2 para ir e 2 para voltar'),
+                ('Não contém', 'Não contém')
+                ]),
+                ('Material', 'filter_material', [('sim', 'Sim'), ('nao', 'Não')]),
+                ('Equipamento', 'filter_equipamento', [('sim', 'Sim'), ('nao', 'Não')]),
+                ('Cartão Produtividade', 'filter_cartao_produtividade', [('sim', 'Sim'), ('nao', 'Não')]),
+                ('Empresa Simples', 'filter_empresa_simples', [('sim', 'Sim'), ('nao', 'Não')]),
+                ('Retenção ISSQN', 'filter_retencao_issqn', [('sim', 'Sim'), ('nao', 'Não')]),
+                ('Contratar Funcionário Próprio', 'filter_contratar_funcionario_proprio', [('sim', 'Sim'), ('nao',
+                'Não')]),
+                ('Cesta Básica', 'filter_cesta_basica', [('sim', 'Sim'), ('nao', 'Não')]),
+                ('Cartão Combustível', 'filter_cartao_combustivel', [('sim', 'Sim'), ('nao', 'Não')])
+                ] %}
+
+
+                {% for label, name, options in advanced_filters %}
+                <div class="form-group mx-2">
+                    <label for="{{ name }}" class="sr-only">{{ label }}</label>
+                    <select class="form-control" id="{{ name }}" name="{{ name }}">
+                        <option value="">{{ label }}</option>
+                        {% for value, display in options %}
+                        <option value="{{ value }}" {% if request.args.get(name)==value %}selected{% endif %}>{{ display
+                            }}</option>
+                        {% endfor %}
+                    </select>
+
+
+                </div>
+                {% endfor %}
+                <div class="form-group mx-2">
+                    <label for="filter_implementation_date">Data de Implantação: </label>
+                    <input type="date" class="form-control" id="filter_implementation_date"
+                        name="filter_implementation_date"
+                        value="{{ request.args.get('filter_implementation_date', '') }}">
+                </div>
+
+                <div class="form-group mx-2">
+                    <label for="filter_administradora" class="sr-only">Administradora</label>
+                    <input type="text" class="form-control" id="filter_administradora" name="filter_administradora"
+                        placeholder="Nome da Administradora"
+                        value="{{ request.args.get('filter_administradora', '') }}">
+                </div>
+
+
+                <button type="button" class="btn btn-primary mx-2" id="apply-advanced-filters">Aplicar Filtros
+                    Avançados</button>
+            </form>
+        </div>
+
+        <div class="filter-summary text-center">
+            {% if request.args %}
+            <strong>Filtros Aplicados:</strong>
+            {% for key, value in request.args.items() %}
+            {% if value %}
+            <span class="badge badge-info">{{ key.replace('_', ' ').capitalize() }}: {{ value }}</span>
+            {% endif %}
+            {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="table-container">
+            <table id="orders-table" class="table table-bordered table-striped w-100">
+                <thead>
+                    <tr>
+                        <th class="os-name-column">Nome da OS</th>
+                        <th>Criador</th>
+                        <th class="created-at-column">Data de Criação</th>
+                        <th class="sectors-column">Setores</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td class="os-name-column">{{ order['name'] }}</td>
+                        <td>{{ order['username'] }}</td>
+                        <td>{{ order['created_at'] }}</td>
+                        <td class="sectors-column">{{ order['sectors'] | replace(',', ',\n') }}</td>
+                        <td class="status-column" style="
+                        {% if order['status']|trim|upper == 'PENDENTE' %}
+                            background-color: yellow;
+                        {% elif order['status']|trim|upper == 'CANCELADO' %}
+                            background-color: red;
+                            color: white;
+                        {% elif order['status']|trim|upper == 'FINALIZADO' %}
+                            background-color: green;
+                            color: white;
+                        {% else %}
+                            background-color: lightgray;
+                            color: black;
+                        {% endif %}
+                    ">
+                            {{ order['status'] }}
+                            {% if order['status']|trim|upper not in ['PENDENTE', 'CANCELADO', 'FINALIZADO'] %}
+                            <p>Valor inesperado: "{{ order['status'] }}"</p>
+                            {% endif %}
+                        </td>
+
+
+                        <td>
+                            {% if order['id'] and order['id'] != 'N/A' %}
+                            <a href="{{ url_for('view_os', id=order['id']) }}" class="btn btn-secondary btn-sm">Ver
+                                Detalhes</a>
+                            {% else %}
+                            <span class="text-muted">N/A</span>
+                            {% endif %}
+                        </td>
+
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.10.21/sorting/datetime-moment.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.10.21/sorting/datetime-moment.js"></script>
+
+    <div id="flash-popup" class="flash-popup"></div>
+    <script>
+        $(document).ready(function () {
+            // Verificar se o DataTable já foi inicializado
+            if ($.fn.dataTable.isDataTable('#orders-table')) {
+                $('#orders-table').DataTable().clear().destroy(); // Destruir DataTable se já inicializado
+            }
+
+            // Adicionar o formato de data ao moment.js para DataTables
+            $.fn.dataTable.moment('DD/MM/YYYY'); // Formato de data a ser reconhecido
+
+            // Inicializar o DataTables após configurar o Moment.js
+            $('#orders-table').DataTable({
+                "order": [[2, "desc"]],  // O índice da coluna de datas é 2
+                "responsive": true,
+                "autoWidth": false
+            });
+
+            // Ações relacionadas aos filtros e botões
+            $('#toggle-advanced-filters').on('click', function () {
+                $('#advanced-filters').toggle();
+            });
+
+            $('#apply-filters').on('click', function () {
+                $('#basic-filters-form').submit();
+            });
+
+            $('#apply-advanced-filters').on('click', function () {
+                const basicFilters = new URLSearchParams(new FormData($('#basic-filters-form')[0]));
+                const advancedFilters = new URLSearchParams(new FormData($('#advanced-filters-form')[0]));
+
+                for (const [key, value] of advancedFilters.entries()) {
+                    basicFilters.set(key, value);
+                }
+
+                window.location.href = `{{ url_for('history') }}?${basicFilters.toString()}`;
+            });
+
+            $('#clear-filters').on('click', function () {
+                window.location.href = `{{ url_for('history') }}`;
+            });
+        });
+    </script>
+
+</body>
+
+</html>

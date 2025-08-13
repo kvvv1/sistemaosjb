@@ -1,0 +1,650 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mt-4">
+    <!-- Contêiner para alertas AJAX -->
+    <div id="alertContainer" class="mt-2 mb-2"></div>
+    
+    <div class="card-header">
+        <h1 class="card-title">Ordem de Serviço - {{ order['numero_contrato'] }}</h1>
+    </div>
+    <div class="card-body">
+        <div class="d-flex justify-content-around mb-3">
+            <div class="text-center">
+                <i class="fas fa-user fa-2x"></i>
+                <p><strong>Criado por:</strong> {{ creator['username'] }}</p>
+            </div>
+            <div class="text-center">
+                <i class="fas fa-calendar-alt fa-2x"></i>
+                <p><strong>Criado em:</strong> {{ order['created_at'] }}</p>
+            </div>
+            <div class="text-center">
+                <i class="fas fa-info-circle fa-2x"></i>
+                <p><strong>Status:</strong> {{ order['status'] }}</p>
+            </div>
+        </div>
+
+        {% if order['errata_reason'] and order['errata_reason'] != '' %}
+        <div class="alert alert-warning">
+            <strong>Errata:</strong> {{ order['errata_reason'] }}
+        </div>
+        {% endif %}
+        <h3 class="mt-4">Observações dos Setores</h3>
+        <ul class="list-group">
+            {% for observation in observations %}
+            <li class="list-group-item" id="observation-{{ observation.id }}">
+                <strong>{{ observation.sector }}:</strong>
+                <span id="obs-text-{{ observation.id }}">{{ observation.observation.replace('Recusa:',
+                    '').replace('recusa:', '').strip() }}</span>
+                <small class="text-muted"> ({{ observation.responsible }} / {{ observation.created_at }})</small>
+                <div
+                    class="d-inline {% if 'recusa:' in observation.observation|lower %}badge badge-danger{% else %}badge badge-warning{% endif %}">
+                    {% if 'recusa:' in observation.observation|lower %}RECUSADO{% else %}OBSERVAÇÃO{% endif %}
+                </div>
+                {% if current_user.username == observation.responsible or current_user.is_admin %}
+                <span class="float-right">
+                    <button class="btn btn-sm btn-outline-primary" data-toggle="modal"
+                        data-target="#editObservationModal" data-id="{{ observation.id }}"
+                        data-text="{{ observation.observation|e }}">
+                        Editar
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteObservation({{ observation.id }})">
+                        Excluir
+                    </button>
+                </span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <!-- Modal de edição de observação -->
+        <div class="modal fade" id="editObservationModal" tabindex="-1" role="dialog"
+            aria-labelledby="editObservationLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <form id="editObservationForm" method="POST" onsubmit="return false;">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="editObservationLabel">Editar Observação</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="edit-obs-id" name="obs_id">                            <div class="form-group">
+                                <label for="edit-obs-text">Observação:</label>
+                                <textarea class="form-control" id="edit-obs-text" name="observation"
+                                    rows="5" maxlength="1000"></textarea>
+                                <small id="edit-char-count" class="form-text text-muted text-right">0/1000 caracteres</small>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div>
+            <button type="button" class="btn btn-info" data-toggle="modal" data-target="#addObservationModal">Adicionar
+                Observação</button>
+        </div>
+
+        <h3 class="mt-4">Visualização de Documentos</h3>
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active" id="os-tab" data-toggle="tab" href="#os" role="tab" aria-controls="os"
+                    aria-selected="true">OS</a>
+            </li>
+            {% if order['materiais_path'] %}
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="materiais-tab" data-toggle="tab" href="#materiais" role="tab"
+                    aria-controls="materiais" aria-selected="false">Materiais</a>
+            </li>
+            {% endif %}
+            {% if order['additional_file_path'] %}
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="additional-tab" data-toggle="tab" href="#additional" role="tab"
+                    aria-controls="additional" aria-selected="false">{{ order['additional_file_name'] }}</a>
+            </li>
+            {% endif %}
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="os" role="tabpanel" aria-labelledby="os-tab">
+                <div class="d-flex justify-content-center mt-3">
+                    <iframe src="{{ url_for('uploaded_file', filename=order['file_path']) }}?t={{ timestamp }}"
+                        style="width: 210mm; height: 297mm;"></iframe>
+                </div>
+            </div>
+            {% if order['materiais_path'] %}
+            <div class="tab-pane fade" id="materiais" role="tabpanel" aria-labelledby="materiais-tab">
+                <div class="d-flex justify-content-center mt-3">
+                    <iframe src="{{ url_for('uploaded_file', filename=order['materiais_path']) }}?t={{ timestamp }}"
+                        style="width: 210mm; height: 297mm;"></iframe>
+                </div>
+            </div>
+            {% endif %}
+            {% if order['additional_file_path'] %}
+            <div class="tab-pane fade" id="additional" role="tabpanel" aria-labelledby="additional-tab">
+                <div class="d-flex justify-content-center mt-3">
+                    <iframe
+                        src="{{ url_for('uploaded_file', filename=order['additional_file_path']) }}?t={{ timestamp }}"
+                        style="width: 210mm; height: 297mm;"></iframe>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <h3 class="mt-4">Detalhes da Ordem de Serviço</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-body">
+
+                        <strong>Vale Transporte:</strong>
+                        {% if order['vale_transporte'] %}
+                        {% for item in order['vale_transporte'].split(',') %}
+                        {{ item }}
+                        {% endfor %}
+                        {% else %}
+
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Material:</strong>
+                        {% if order['material'] == 'sim' %}
+                        Sim
+                        {% elif order['material'] == 'nao' %}
+                        Não
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Equipamento:</strong>
+                        {% if order['equipamento'] == 'sim' %}
+                        Sim
+                        {% elif order['equipamento'] == 'nao' %}
+                        Não
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Cartão Produtividade:</strong>
+                        {% if order['cartao_produtividade'] == 'sim' %}
+                        Sim
+                        {% elif order['cartao_produtividade'] == 'nao' %}
+                        Não
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Empresa enquadra no simples nacional:</strong>
+                        {% if order['empresa_simples'] == 'sim' %}
+                        Sim
+                        {% elif order['empresa_simples'] == 'nao' %}
+                        Não
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Empresa retém o ISSQN:</strong>
+                        {% if order['retencao_issqn'] == 'sim' %}
+                        Sim
+                        {% elif order['retencao_issqn'] == 'nao' %}
+                        Não
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Tem administradora:</strong>
+                        {% if order['administradora'] == 'sim' %}
+                        Sim, {{ order['administradora_nome'] }}
+                        {% elif order['administradora'] == 'nao' %}
+                        Não
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Cesta Básica:</strong>
+                        {% if order['cesta_basica'] == 'sim' %}
+                        Sim
+                        {% elif order['cesta_basica'] == 'nao' %}
+                        Não
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Cartão Combustível:</strong>
+                        {% if order['cartao_combustivel'] == 'sim' %}
+                        Sim
+                        {% elif order['cartao_combustivel'] == 'nao' %}
+                        Não
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Plano de Saúde:</strong>
+                        {% if order['plano_saude'] == 'sim' %}
+                        Sim
+                        {% elif order['plano_saude'] == 'nao' %}
+                        Não
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Contratar Funcionário Próprio:</strong>
+                        {% if order['contratar_funcionario_proprio'] %}
+                        {{ order['contratar_funcionario_proprio']|title }}
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>E-mail para envio de faturamento:</strong> {{ order['email_faturamento'] }}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Responsável pelo financeiro:</strong> {{ order['responsavel_financeiro'] }}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Telefone Depto Financeiro:</strong> {{ order['telefone_financeiro'] }}
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <strong>Data da Implantação:</strong> {{ order['data_implantacao'] }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="mt-4">Histórico de Versões</h3>
+        <ul class="list-group">
+            {% for version in versions %}
+            <li class="list-group-item">
+                <a href="#collapse{{ version['version_number'] }}" data-toggle="collapse" aria-expanded="false"
+                    aria-controls="collapse{{ version['version_number'] }}" class="version-toggle">
+                    {{ version['file_path'].split('/')[-1] }} - Versão {{ version['version_number'] }}
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <div class="collapse" id="collapse{{ version['version_number'] }}">
+                    <button type="button" class="close close-version" aria-label="Close"
+                        data-target="#collapse{{ version['version_number'] }}">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <ul class="nav nav-tabs" id="versionTab{{ version['version_number'] }}" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="version{{ version['version_number'] }}-os-tab"
+                                data-toggle="tab" href="#version{{ version['version_number'] }}-os" role="tab"
+                                aria-controls="version{{ version['version_number'] }}-os" aria-selected="true">OS</a>
+                        </li>
+                        {% if version['materiais_path'] %}
+                        <li class="nav-item">
+                            <a class="nav-link" id="version{{ version['version_number'] }}-materiais-tab"
+                                data-toggle="tab" href="#version{{ version['version_number'] }}-materiais" role="tab"
+                                aria-controls="version{{ version['version_number'] }}-materiais"
+                                aria-selected="false">Materiais</a>
+                        </li>
+                        {% endif %}
+                        {% if version['additional_file_path'] %}
+                        <li class="nav-item">
+                            <a class="nav-link" id="version{{ version['version_number'] }}-additional-tab"
+                                data-toggle="tab" href="#version{{ version['version_number'] }}-additional" role="tab"
+                                aria-controls="version{{ version['version_number'] }}-additional"
+                                aria-selected="false">{{ version['additional_file_name'] }}</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                    <div class="tab-content" id="versionTabContent{{ version['version_number'] }}">
+                        <div class="tab-pane fade show active" id="version{{ version['version_number'] }}-os"
+                            role="tabpanel" aria-labelledby="version{{ version['version_number'] }}-os-tab">
+                            <div class="d-flex justify-content-center mt-3">
+                                <iframe
+                                    src="{{ url_for('uploaded_file', filename=version['file_path']) }}?t={{ timestamp }}"
+                                    style="width: 100%; height: 500px;"></iframe>
+                            </div>
+                        </div>
+                        {% if version['materiais_path'] %}
+                        <div class="tab-pane fade" id="version{{ version['version_number'] }}-materiais" role="tabpanel"
+                            aria-labelledby="version{{ version['version_number'] }}-materiais-tab">
+                            <div class="d-flex justify-content-center mt-3">
+                                <iframe
+                                    src="{{ url_for('uploaded_file', filename=version['materiais_path']) }}?t={{ timestamp }}"
+                                    style="width: 100%; height: 500px;"></iframe>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if version['additional_file_path'] %}
+                        <div class="tab-pane fade" id="version{{ version['version_number'] }}-additional"
+                            role="tabpanel" aria-labelledby="version{{ version['version_number'] }}-additional-tab">
+                            <div class="d-flex justify-content-center mt-3">
+                                <iframe
+                                    src="{{ url_for('uploaded_file', filename=version['additional_file_path']) }}?t={{ timestamp }}"
+                                    style="width: 100%; height: 500px;"></iframe>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Botão de Remover versão, visível apenas para o setor COMERCIAL -->
+                    {% if current_user.sector == 'COMERCIAL' %}
+                    <form method="POST" action="{{ url_for('delete_os_version', version_id=version['id']) }}"
+                        onsubmit="return confirm('Tem certeza que deseja remover esta versão?');">
+                        <button type="submit" class="btn btn-danger mt-2">Remover Versão</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+
+
+        <h3 class="mt-4">Setores Responsáveis</h3>
+        <ul class="list-group">
+            {% for sector in sectors %}
+            <li class="list-group-item">
+                <strong>{{ sector.name }}</strong>
+                <ul class="list-group">
+                    {% for user in sector.users %}
+                    <li class="list-group-item">
+                        {{ user.username }}
+                        <div>
+                            {% if user.status == "RECUSADO" %}
+                            <span class="badge badge-danger">Recusado por {{ user.accepted_by }} em {{ user.accepted_at
+                                }}</span>
+                            {% elif user.accepted_by and not user.viewed %}
+                            <span class="badge badge-danger">Recusado por {{ user.accepted_by }} em {{ user.accepted_at
+                                }}</span>
+                            {% elif user.viewed %}
+                            <span class="badge badge-success">Aceito em {{ user.accepted_at }}</span>
+                            {% else %}
+                            <span class="badge badge-warning">PENDENTE</span>
+                            {% endif %}
+                            {% if user.user_id == current_user.id and not user.viewed and current_user.role != 'viewer'
+                            and order['status'] != 'CANCELADO' %}
+                            <form method="POST" action="{{ url_for('accept_os', sector_id=user.sector_id) }}"
+                                style="display: inline;">
+                                <button type="submit" class="btn btn-success btn-sm">Aceitar</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <!-- Espaço entre botões e observações -->
+        <div class="mt-4"></div>
+
+        <!-- Botões -->
+        <div class="d-flex justify-content-between mt-3">
+            <div>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Voltar</a>
+            </div>
+            <div>
+                {% if is_creator or current_user.sector == 'COMERCIAL' %}
+                <a href="{{ url_for('edit_os', id=order['id']) }}" class="btn btn-warning">Editar</a>
+                <button type="button" class="btn btn-primary" data-toggle="modal"
+                    data-target="#resendModal">Reenviar</button>
+                {% endif %}
+            </div>
+            <div>
+                {% if is_creator or current_user.sector == 'COMERCIAL' %}
+                <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#cancelOSModal"
+                    data-os-id="{{ order['id'] }}">Cancelar</button>
+                <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteOSModal"
+                    data-os-id="{{ order['id'] }}">Excluir</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Cancelamento -->
+<div class="modal fade" id="cancelOSModal" tabindex="-1" role="dialog" aria-labelledby="cancelOSModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cancelOSModalLabel">Cancelar Ordem de Serviço</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="cancelOSForm" method="POST" action="{{ url_for('cancel_os', id=order['id']) }}">                    <div class="form-group">
+                        <label for="cancellation_reason">Motivo do Cancelamento</label>
+                        <textarea class="form-control" id="cancellation_reason" name="cancellation_reason"
+                            maxlength="1000" required></textarea>
+                        <small id="cancellation-char-count" class="form-text text-muted text-right">0/1000 caracteres</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Cancelar OS</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Exclusão -->
+<div class="modal fade" id="deleteOSModal" tabindex="-1" role="dialog" aria-labelledby="deleteOSModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteOSModalLabel">Excluir Ordem de Serviço</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Tem certeza que deseja excluir esta OS? Esta ação não pode ser desfeita.</p>
+                <form id="deleteOSForm" method="POST" action="{{ url_for('delete_os', id=order['id']) }}">
+                    <button type="submit" class="btn btn-danger">Excluir OS</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Reenvio -->
+<div class="modal fade" id="resendModal" tabindex="-1" role="dialog" aria-labelledby="resendModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="resendModalLabel">Reenviar Ordem de Serviço</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="resendForm" method="POST" action="{{ url_for('resend_os', id=order['id']) }}">                    <div class="form-group">
+                        <label for="resend_reason">Motivo do Reenvio (Errata)</label>
+                        <textarea class="form-control" id="resend_reason" name="errata_reason" maxlength="1000"
+                            required></textarea>
+                        <small id="resend-char-count" class="form-text text-muted text-right">0/1000 caracteres</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Reenviar OS</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Adicionar Observação -->
+<div class="modal fade" id="addObservationModal" tabindex="-1" role="dialog" aria-labelledby="addObservationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addObservationModalLabel">Adicionar Observação</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addObservationForm" method="POST" action="{{ url_for('add_observation', id=order['id']) }}">                    <div class="form-group">
+                        <label for="observation">Observação</label>
+                        <textarea class="form-control" id="observation" name="observation" maxlength="1000"
+                            required></textarea>
+                        <small id="observation-char-count" class="form-text text-muted text-right">0/1000 caracteres</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>    document.addEventListener("DOMContentLoaded", function () {
+
+        // 1. Edição de Observações (AJAX + Modal)
+        $('#editObservationModal').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget);
+            var obsId = button.data('id');
+            var obsText = button.data('text');
+            $('#edit-obs-id').val(obsId);
+            $('#edit-obs-text').val(obsText);
+        });
+
+        $('#editObservationForm').submit(function (e) {
+            e.preventDefault();
+            var obsId = $('#edit-obs-id').val();
+            var obsText = $('#edit-obs-text').val();
+            
+            // Adicionar token CSRF se necessário
+            var csrfToken = $('meta[name="csrf-token"]').attr('content');
+            var data = { 
+                obs_id: obsId, 
+                observation: obsText 
+            };
+            
+            // Se houver token CSRF, adicione-o
+            if (csrfToken) {
+                data['csrf_token'] = csrfToken;
+            }
+            
+            $.ajax({
+                url: "{{ url_for('edit_observation_ajax') }}",
+                type: "POST",
+                data: data,
+                success: function (response) {
+                    if (response.success) {
+                        $('#obs-text-' + obsId).text(obsText);
+                        $('#editObservationModal').modal('hide');
+                        // Exibir mensagem de sucesso
+                        alert("Observação atualizada com sucesso!");
+                    } else {
+                        alert(response.message || "Erro ao editar observação.");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Erro AJAX:", error);
+                    alert("Erro ao editar observação. Verifique o console para mais detalhes.");
+                }
+            });
+        });
+
+        // 2. Exclusão de Observações (AJAX)
+        window.deleteObservation = function (obsId) {
+            if (confirm("Tem certeza que deseja excluir esta observação?")) {
+                // Adicionar token CSRF se necessário
+                var csrfToken = $('meta[name="csrf-token"]').attr('content');
+                var data = { 
+                    obs_id: obsId 
+                };
+                
+                // Se houver token CSRF, adicione-o
+                if (csrfToken) {
+                    data['csrf_token'] = csrfToken;
+                }
+                
+                $.ajax({
+                    url: "{{ url_for('delete_observation_ajax') }}",
+                    type: "POST",
+                    data: data,
+                    success: function (response) {
+                        if (response.success) {
+                            $('#observation-' + obsId).fadeOut(300, function() {
+                                $(this).remove();
+                            });
+                            // Exibir mensagem de sucesso
+                            alert("Observação excluída com sucesso!");
+                        } else {
+                            alert(response.message || "Erro ao excluir observação.");
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Erro AJAX:", error);
+                        alert("Erro ao excluir observação. Verifique o console para mais detalhes.");
+                    }
+                });
+            }
+        };
+
+        // 3. Atualiza ação dos modais dinâmicos
+        $('#cancelOSModal').on('show.bs.modal', function (event) {
+            var osId = $(event.relatedTarget).data('os-id');
+            $('#cancelOSForm').attr('action', '/cancel/' + osId);
+        });
+
+        $('#deleteOSModal').on('show.bs.modal', function (event) {
+            var osId = $(event.relatedTarget).data('os-id');
+            $('#deleteOSForm').attr('action', '/delete/' + osId);
+        });
+
+        $('#returnModal').on('show.bs.modal', function (event) {
+            var sectorId = $(event.relatedTarget).data('sector-id');
+            $('#returnForm').attr('action', '/return/' + sectorId);
+            $('#sectorInput').val(sectorId);
+        });
+
+        // Script para alternar as versões de colapsos e permitir fechamento manual
+        $(document).on('click', '.version-toggle', function (e) {
+            var target = $(this).attr('href');
+            $(target).collapse('toggle');
+            e.preventDefault();
+        });
+
+        $('.collapse').on('show.bs.collapse', function () {
+            $('.collapse').not(this).collapse('hide');
+        });
+
+        // Script para fechar o colapso ao clicar no botão de fechamento
+        $(document).on('click', '.close-version', function (e) {
+            var target = $(this).data('target');
+            $(target).collapse('hide');
+        });
+
+        // Previne o envio automático do formulário de reenvio
+        $('#resendForm').on('submit', function (event) {
+            if ($('#resend_reason').val().trim() === '') {
+                event.preventDefault();
+                alert('Por favor, preencha o motivo do reenvio.');
+            }
+        });
+</script>
+{% endblock %}
+
+{% block scripts %}
+<!-- Inclui o script de observações -->
+<script src="{{ url_for('static', filename='js/observations.js') }}"></script>
+{% endblock %}

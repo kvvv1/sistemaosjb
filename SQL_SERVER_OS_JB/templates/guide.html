@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .guide-header {
+            color: black;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        .guide-header h1 {
+            color: red;
+        }
+        .guide-header::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 5px;
+            background-color: #343a40;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+        .guide-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .guide-section h2 {
+            color: #343a40;
+            margin-bottom: 20px;
+            border-bottom: 2px solid red;
+            padding-bottom: 10px;
+        }
+        .guide-section p, .guide-section ul {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+        .guide-section ul {
+            padding-left: 20px;
+        }
+        .guide-section ul li {
+            margin-bottom: 10px;
+        }
+     
+        .navbar .menu-item:hover {
+            background-color: red;
+            border-radius: 4px;
+        }
+        .guide-section a {
+            color: red;
+            text-decoration: none;
+        }
+        .guide-section a:hover {
+            text-decoration: underline;
+        }
+        .guide-footer {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .guide-footer h2 {
+            color: #343a40;
+            margin-bottom: 20px;
+            border-bottom: 2px solid red;
+            padding-bottom: 10px;
+        }
+        .guide-footer p {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+    </style>
+    <div class="guide-header">
+        <h1>Guia Informativo</h1>
+        <p>Aqui você encontra todas as instruções necessárias para utilizar o sistema de ordens de serviço.</p>
+    </div>
+    <div class="guide-section">
+        <h2>Acesso ao Sistema</h2>
+        <p><strong>Login:</strong> Abra a aplicação e clique em <a href="{{ url_for('login') }}">Login</a> no menu. Insira seu nome de usuário e senha. Clique em "Entrar".</p>
+        <p><strong>Logout:</strong> Para sair do sistema, clique em <a href="{{ url_for('logout') }}">Logout</a> no canto superior direito do menu.</p>
+    </div>
+    <div class="guide-section">
+        <h2>Navegação no Menu</h2>
+        <p>O menu está dividido em duas seções com a logo ao centro:</p>
+        <ul>
+            <li><strong>Seção Esquerda:</strong>
+                <ul>
+                    <li><strong>Home:</strong> Página inicial.</li>
+                    <li><strong>Criar OS:</strong> Disponível para usuários do setor comercial e administradores.</li>
+                    <li><strong>Histórico:</strong> Visualização do histórico de ordens de serviço.</li>
+                </ul>
+            </li>
+            <li><strong>Seção Direita:</strong>
+                <ul>
+                    <li><strong>Notificações:</strong> Acesso às notificações pendentes.</li>
+                    <li><strong>Logout:</strong> Sair do sistema.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <div class="guide-section">
+        <h2>Criar Ordem de Serviço</h2>
+        <p>Clique em <a href="{{ url_for('create_os') }}">Criar OS</a> no menu. Preencha o formulário com as seguintes informações:</p>
+        <ul>
+            <li><strong>Número da OS:</strong> Número identificador da ordem de serviço.</li>
+            <li><strong>Setores:</strong> Selecione os setores envolvidos.</li>
+            <li><strong>Descrição:</strong> Detalhe a ordem de serviço.</li>
+            <li><strong>Anexar Arquivo:</strong> Faça o upload do arquivo PDF relacionado à OS.</li>
+        </ul>
+        <p>Clique em "Enviar" para criar a OS. Um email será enviado automaticamente aos setores envolvidos, notificando sobre a nova OS.</p>
+    </div>
+    <div class="guide-section">
+        <h2>Gerenciar Ordens de Serviço</h2>
+        <p><strong>Visualizar OS:</strong> Acesse a tela de visualização de ordens de serviço. A lista exibirá as ordens de serviço com os seguintes detalhes:</p>
+        <ul>
+            <li>Número da OS</li>
+            <li>Setores selecionados</li>
+            <li>Data de criação</li>
+            <li>Usuário que criou</li>
+            <li>Status (PENDENTE ou FINALIZADO)</li>
+        </ul>
+        <p>Clique em uma ordem de serviço para ver os detalhes completos.</p>
+        <p><strong>Editar OS:</strong> Navegue até a ordem de serviço desejada. Clique em "Editar" para modificar os detalhes da OS. Faça as alterações necessárias e clique em "Salvar".</p>
+        <p><strong>Recusar OS:</strong> Navegue até a ordem de serviço. Clique em "Recusar". A OS será marcada como "RECUSADO" e um email será enviado ao criador da OS com as observações do setor que recusou.</p>
+        <p><strong>Reenviar OS:</strong> Quando uma OS é reenviada, uma nova versão é criada automaticamente. Todos os setores envolvidos recebem um email notificando sobre a atualização e precisam aceitar novamente a OS.</p>
+    </div>
+    <div class="guide-section">
+        <h2>Notificações</h2>
+        <p><strong>Acesso às Notificações:</strong> Clique no ícone de sino no canto superior direito para ver suas notificações. Notificações não lidas aparecerão com um indicador vermelho. Clique em uma notificação para ver os detalhes.</p>
+        <p><strong>Marcar Notificações como Lidas:</strong> Acesse suas notificações. Clique no botão "Marcar como lida" ao lado da notificação desejada.</p>
+    </div>
+    <div class="guide-section">
+        <h2>Histórico de Ordens de Serviço</h2>
+        <p>Clique em <a href="{{ url_for('history') }}">Histórico</a> no menu. Utilize os filtros disponíveis para refinar a busca. Os filtros podem ser aplicados independentemente. A lista de histórico exibirá as versões antigas das ordens de serviço conforme foram atualizadas.</p>
+    </div>
+    <div class="guide-section">
+        <h2>Envio de Emails</h2>
+        <p>O sistema envia emails automaticamente nas seguintes situações:</p>
+        <ul>
+            <li><strong>Criação de OS:</strong> Notifica os setores selecionados sobre a nova OS criada.</li>
+            <li><strong>Atualização de OS:</strong> Notifica todos os setores envolvidos quando uma OS é reenviada ou atualizada, criando uma nova versão.</li>
+            <li><strong>Recusa de OS:</strong> Notifica o criador da OS sobre a recusa, incluindo as observações do setor.</li>
+        </ul>
+    </div>
+    <div class="guide-footer">
+        <h2>SUPORTE E SUGESTÃO</h2>
+        <p>Ramal do TI: 213</p>
+        <p>Email: <a href="mailto:suporteti@jbconservadora.com.br">suporteti@jbconservadora.com.br</a></p>
+    </div>
+{% endblock %}

@@ -1,0 +1,8 @@
+[2025-02-04 17:55:27,553] INFO in app: Iniciando a aplicação
+[2025-02-04 17:55:32,586] INFO in app: Verificação de inicialização completa.
+INFO:app:Verificação de inicialização completa.
+[2025-02-04 17:55:33,137] INFO in app: Notificações carregadas para o usuário 35: 141 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 35: 141 notificações encontradas.
+E:\SQL SERVER - PROGRAMA OS - JB\myenv\Lib\site-packages\flask\sessions.py:228: UserWarning: The session cookie domain is an IP address. This may not work as intended in some browsers. Add an entry to your hosts file, for example "localhost.localdomain", and use that instead.
+  warnings.warn(
+^C

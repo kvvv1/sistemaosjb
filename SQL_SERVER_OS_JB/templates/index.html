@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-center my-4">Ordens de Serviço Pendentes</h1>
+<div id="orders-list">
+    {% include 'partials/_orders.html' %}
+</div>
+
+<script>
+    function filtrarOS() {
+        var filterValue = document.getElementById('osFilter').value;
+
+        // Salva o valor no Local Storage
+        localStorage.setItem('osFilterValue', filterValue);
+
+        // Seleciona todos os itens de OS
+        var orders = document.querySelectorAll('.list-group-item');
+
+        // Aplica o filtro
+        orders.forEach(function (order) {
+            var status = order.getAttribute('data-status');
+
+            if (filterValue === 'todas') {
+                order.style.display = 'block'; // Mostra todas as OS
+            } else if (filterValue === 'aceitas' && status === 'aceita') {
+                order.style.display = 'block'; // Mostra apenas as aceitas
+            } else if (filterValue === 'pendentes' && status === 'pendente') {
+                order.style.display = 'block'; // Mostra apenas as pendentes
+            } else {
+                order.style.display = 'none'; // Esconde as OS que não correspondem ao filtro
+            }
+        });
+    }
+
+    // Função para restaurar o filtro ao carregar a página
+    function restaurarFiltro() {
+        var savedFilter = localStorage.getItem('osFilterValue');
+
+        if (savedFilter) {
+            var currentFilter = document.getElementById('osFilter').value;
+
+            // Aplica o filtro somente se ele for diferente
+            if (currentFilter !== savedFilter) {
+                document.getElementById('osFilter').value = savedFilter;
+                filtrarOS(); // Reaplica o filtro
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        restaurarFiltro(); // Aplica o filtro ao carregar a página
+    });
+
+    // Caso existam atualizações AJAX ou WebSocket, restaure o filtro após cada atualização
+    document.addEventListener('ajaxComplete', function () {
+        restaurarFiltro();
+    });
+
+    // Verificação periódica no scroll da página
+    window.addEventListener('scroll', function () {
+        restaurarFiltro();
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        function fetchOrders() {
+            const savedFilter = localStorage.getItem('osFilterValue') || 'todas'; // Recupera o filtro salvo
+
+            fetch("{{ url_for('index') }}", { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('orders-list').innerHTML = data;
+
+                    // Após atualizar o conteúdo, reaplique o filtro
+                    document.getElementById('osFilter').value = savedFilter;
+                    filtrarOS();
+                });
+        }
+
+        // Atualiza as ordens de serviço a cada 5 segundos
+        setInterval(fetchOrders, 5000);
+    });
+
+</script>
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.clickable-image').forEach(function (element) {
+            element.addEventListener('click', function () {
+                var imageSrc = this.getAttribute('data-image-src');
+                var modalImage = document.getElementById('modalImage');
+                modalImage.setAttribute('src', imageSrc);
+            });
+        });
+
+        // Verifica se o usuário já visualizou o popup
+        if (!localStorage.getItem('updateModalAcknowledged')) {
+            $('#updateModal').modal('show');
+        }
+
+        // Quando o botão "Entendido" for clicado
+        document.getElementById('acknowledgeUpdate').addEventListener('click', function () {
+            $('#updateModal').modal('hide');
+            localStorage.setItem('updateModalAcknowledged', 'true');
+        });
+    });
+</script>
+
+{% endblock %}

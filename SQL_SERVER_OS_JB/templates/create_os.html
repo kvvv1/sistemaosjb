@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-center my-4">Enviar Ordem de Serviço</h1>
+<form method="POST" action="{{ url_for('create_os') }}" enctype="multipart/form-data" class="form-horizontal mx-auto"
+    style="max-width: 800px;" onsubmit="showLoadingModal(); return handleFormSubmit(event);">
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+        <div class="field-separator">
+            <label class="form-control-label subtitle">OS em PDF *</label>
+            {{ form.file(class="form-control-file", required=True) }}
+        </div>
+        <div class="form-group">
+            <div class="field-separator">
+                <label class="form-control-label subtitle">Nome da OS</label>
+                {{ form.name(class="form-control", readonly=True) }}
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="field-separator">
+                <label class="form-control-label subtitle">Número do Contrato</label>
+                {{ form.numero_contrato(class="form-control") }} <!-- Adicione esta linha -->
+            </div>
+        </div>
+        <div class="field-separator">
+            <label class="form-control-label subtitle">Materiais em PDF</label>
+            {{ form.materiais_file(class="form-control-file") }}
+        </div>
+        <div class="field-separator">
+            <label class="form-control-label subtitle">Arquivo Adicional</label>
+            {{ form.additional_file(class="form-control-file") }}
+        </div>
+        <div class="field-separator">
+            <label class="form-control-label subtitle">Título do Arquivo Adicional</label>
+            {{ form.additional_file_title(class="form-control") }}
+        </div>
+        <div class="field-separator">
+            <label class="form-control-label subtitle">Endereço do Pipedrive</label>
+            {{ form.pipedrive_link(class="form-control") }}
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="field-separator">
+            <label class="form-control-label subtitle">Setores *</label>
+            <button type="button" id="select-all" class="btn btn-secondary btn-sm mb-2">Selecionar Todos</button>
+            <button type="button" id="deselect-all" class="btn btn-secondary btn-sm mb-2">Desmarcar Todos</button>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-check">
+                        {{ form.rh(class="form-check-input sector-input") }}
+                        {{ form.rh.label(class="form-check-label sector-label") }}
+                    </div>
+                    <div class="form-check">
+                        {{ form.semst(class="form-check-input sector-input") }}
+                        {{ form.semst.label(class="form-check-label sector-label") }}
+                    </div>
+                    <div class="form-check">
+                        {{ form.comercial(class="form-check-input sector-input") }}
+                        {{ form.comercial.label(class="form-check-label sector-label") }}
+                    </div>
+                    <div class="form-check">
+                        {{ form.financeiro(class="form-check-input sector-input") }}
+                        {{ form.financeiro.label(class="form-check-label sector-label") }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-check">
+                        {{ form.suprimentos(class="form-check-input sector-input") }}
+                        {{ form.suprimentos.label(class="form-check-label sector-label") }}
+                    </div>
+                    <div class="form-check">
+                        {{ form.contabilidade(class="form-check-input sector-input") }}
+                        {{ form.contabilidade.label(class="form-check-label sector-label") }}
+                    </div>
+                    <div class="form-check">
+                        {{ form.operacional(class="form-check-input sector-input") }}
+                        {{ form.operacional.label(class="form-check-label sector-label") }}
+                    </div>
+                    <div class="form-check">
+                        {{ form.dp(class="form-check-input sector-input") }}
+                        {{ form.dp.label(class="form-check-label sector-label") }}
+                    </div>
+                    <div class="form-check">
+                        {{ form.ti(class="form-check-input sector-input") }}
+                        {{ form.ti.label(class="form-check-label sector-label") }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <!-- Vale Transporte -->
+            <div class="form-group">
+                <label class="form-control-label subtitle">Vale Transporte</label>
+                {{ form.vale_transporte(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label subtitle">Material</label>
+                {{ form.material(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label subtitle">Equipamento</label>
+                {{ form.equipamento(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label subtitle">Cartão Produtividade</label>
+                {{ form.cartao_produtividade(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label subtitle">Empresa enquadra no simples nacional?</label>
+                {{ form.empresa_simples(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label subtitle">Empresa retém o ISSQN?</label>
+                {{ form.retencao_issqn(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label subtitle">Contratar Funcionário Próprio</label>
+                {{ form.contratar_funcionario_proprio(class="form-control") }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="form-control-label subtitle">Cesta Básica</label>
+                {{ form.cesta_basica(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label subtitle">Cartão Combustível</label>
+                {{ form.cartao_combustivel(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label subtitle">Plano de Saúde</label>
+                {{ form.plano_saude(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-control-label subtitle">Tem administradora?</label>
+                {{ form.administradora(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label for="nome_administradora">Qual administradora?</label>
+                {{ form.administradora_nome(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label for="email_faturamento">E-mail para envio de faturamento</label>
+                {{ form.email_faturamento(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label for="responsavel_financeiro">Responsável pelo financeiro</label>
+                {{ form.responsavel_financeiro(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label for="telefone_financeiro">Telefone Depto Financeiro</label>
+                {{ form.telefone_financeiro(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                <label for="data_implantacao">Data da Implantação <span style="color: red;">*</span></label>
+                <input type="date" class="form-control" id="data_implantacao" name="data_implantacao"
+                    value="{{ form.data_implantacao.data }}" required>
+            </div>
+
+            <!-- Barra de progresso -->
+            <div class="progress mb-2" style="height: 25px; display:none;" id="uploadProgressContainer">
+                <div id="uploadProgressBar" class="progress-bar progress-bar-striped progress-bar-animated"
+                    role="progressbar" style="width: 0%">0%</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar OS</button>
+        </div>
+    </div>
+</form>
+
+<!-- Modal de Carregamento -->
+<div class="modal fade" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loadingModalLabel">Aguarde...</h5>
+            </div>
+            <div class="modal-body text-center">
+                <p>Enviando e-mails para os setores. Por favor, aguarde.</p>
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Carregando...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .field-separator {
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        background-color: #f9f9f9;
+        flex: 1 1 45%;
+    }
+
+    .subtitle {
+        font-size: 1.25rem;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .form-check-inline {
+        margin-right: 10px;
+    }
+
+    .form-check-label.sector-label {
+        font-weight: bold;
+    }
+
+    .custom-button {
+        outline: none;
+        margin-top: 15px;
+    }
+
+    .custom-button:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+    .small-btn {
+        font-size: 0.9rem;
+    }
+</style>
+
+<script>
+    document.querySelector('#file').addEventListener('change', function () {
+        const fileInput = this;
+        const file = fileInput.files[0];
+        if (file) {
+            const filename = file.name.split('.').slice(0, -1).join('.');
+            document.querySelector('#name').value = filename;
+        }
+    });
+
+    // Toggle all sectors
+    document.querySelector('#select-all').addEventListener('click', function () {
+        document.querySelectorAll('.sector-input').forEach(input => {
+            input.checked = true;
+        });
+    });
+
+    document.querySelector('#deselect-all').addEventListener('click', function () {
+        document.querySelectorAll('.sector-input').forEach(input => {
+            input.checked = false;
+        });
+    });
+
+    // Function to handle administradora field toggle
+    function handleAdministradoraField() {
+        const administradoraYes = document.getElementById('administradora_0');
+        const administradoraNo = document.getElementById('administradora_1');
+        const administradoraNome = document.querySelector('input[name="nome_administradora"]');
+
+        administradoraYes.addEventListener('change', function () {
+            if (administradoraYes.checked) {
+                administradoraNome.disabled = false;
+            }
+        });
+
+        administradoraNo.addEventListener('change', function () {
+            if (administradoraNo.checked) {
+                administradoraNome.disabled = true;
+                administradoraNome.value = '';
+            }
+        });
+
+        if (administradoraYes.checked) {
+            administradoraNome.disabled = false;
+        } else {
+            administradoraNome.disabled = true;
+        }
+    }
+
+    handleAdministradoraField();
+
+    // Função para exibir o modal de carregamento
+    function showLoadingModal() {
+        $('#loadingModal').modal('show');
+    }
+
+    // Função para manipular o envio do formulário e redirecionar após a resposta do servidor
+    function handleFormSubmit(event) {
+        event.preventDefault(); // Previne o comportamento padrão do formulário
+
+        const form = event.target;
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: form.method,
+            body: formData,
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.redirect) {
+                    window.location.href = data.redirect; // Redireciona para a URL especificada
+                }
+            })
+            .catch(error => console.error('Erro ao criar OS:', error));
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.querySelector('form');
+        const btn = document.getElementById('enviar-os-btn');
+        const progressBar = document.getElementById('uploadProgressBar');
+        const progressContainer = document.getElementById('uploadProgressContainer');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            btn.disabled = true;
+            progressContainer.style.display = 'block';
+            progressBar.style.width = '0%';
+            progressBar.innerText = '0%';
+
+            const formData = new FormData(form);
+            const xhr = new XMLHttpRequest();
+
+            xhr.open('POST', form.action, true);
+
+            xhr.upload.addEventListener('progress', function (e) {
+                if (e.lengthComputable) {
+                    const percent = Math.round((e.loaded / e.total) * 100);
+                    progressBar.style.width = percent + '%';
+                    progressBar.innerText = percent + '%';
+                }
+            });
+
+            xhr.onload = function () {
+                btn.disabled = false;
+                progressContainer.style.display = 'none';
+                if (xhr.status === 200) {
+                    // Se o backend retorna JSON com redirect:
+                    try {
+                        const data = JSON.parse(xhr.responseText);
+                        if (data.redirect) {
+                            window.location.href = data.redirect;
+                            return;
+                        }
+                    } catch (e) { }
+                    alert('Ordem de serviço criada com sucesso!');
+                    // window.location.reload(); // ou redirecione conforme necessário
+                } else {
+                    alert('Erro ao criar OS. Tente novamente.');
+                }
+            };
+
+            xhr.onerror = function () {
+                btn.disabled = false;
+                progressContainer.style.display = 'none';
+                alert('Erro de conexão ao enviar o formulário.');
+            };
+
+            xhr.send(formData);
+        });
+    });
+</script>
+{% endblock %}

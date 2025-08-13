@@ -1,0 +1,102 @@
+Traceback (most recent call last):
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\app.py", line 25, in <module>
+    from flask_mail import Mail, Message
+ModuleNotFoundError: No module named 'flask_mail'
+[2025-03-31 09:10:27,644] INFO in app: Iniciando a aplicação
+[2025-03-31 09:12:07,818] INFO in app: Verificação de inicialização completa.
+INFO:app:Verificação de inicialização completa.
+[2025-03-31 09:12:08,156] INFO in app: Notificações carregadas para o usuário 68: 197 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 68: 197 notificações encontradas.
+E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\sessions.py:228: UserWarning: The session cookie domain is an IP address. This may not work as intended in some browsers. Add an entry to your hosts file, for example "localhost.localdomain", and use that instead.
+  warnings.warn(
+[2025-03-31 09:12:14,264] INFO in app: Iniciando a aplicação
+[2025-03-31 09:12:14,375] INFO in app: Verificação de inicialização completa.
+INFO:app:Verificação de inicialização completa.
+E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\sessions.py:228: UserWarning: The session cookie domain is an IP address. This may not work as intended in some browsers. Add an entry to your hosts file, for example "localhost.localdomain", and use that instead.
+  warnings.warn(
+[2025-03-31 09:12:15,443] ERROR in app: Exception on /view/903 [GET]
+Traceback (most recent call last):
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 2073, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1518, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1516, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1502, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**req.view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\app.py", line 959, in view_os
+    cursor.execute('SELECT id FROM notifications WHERE user_id = ? AND os_id = ? AND is_read = 0', (current_user.id, id))
+                                                                                                    ^^^^^^^^^^^^^^^
+AttributeError: 'AnonymousUserMixin' object has no attribute 'id'
+ERROR:app:Exception on /view/903 [GET]
+Traceback (most recent call last):
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 2073, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1518, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1516, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1502, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**req.view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\app.py", line 959, in view_os
+    cursor.execute('SELECT id FROM notifications WHERE user_id = ? AND os_id = ? AND is_read = 0', (current_user.id, id))
+                                                                                                    ^^^^^^^^^^^^^^^
+AttributeError: 'AnonymousUserMixin' object has no attribute 'id'
+[2025-03-31 09:12:17,795] INFO in app: Notificações carregadas para o usuário 68: 197 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 68: 197 notificações encontradas.
+[2025-03-31 09:12:27,774] INFO in app: Notificações carregadas para o usuário 68: 197 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 68: 197 notificações encontradas.
+[2025-03-31 09:12:37,773] INFO in app: Notificações carregadas para o usuário 68: 197 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 68: 197 notificações encontradas.
+[2025-03-31 09:12:47,780] INFO in app: Notificações carregadas para o usuário 68: 197 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 68: 197 notificações encontradas.
+[2025-03-31 09:13:15,711] ERROR in app: Exception on /view/903 [GET]
+Traceback (most recent call last):
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 2073, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1518, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1516, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1502, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**req.view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\app.py", line 959, in view_os
+    cursor.execute('SELECT id FROM notifications WHERE user_id = ? AND os_id = ? AND is_read = 0', (current_user.id, id))
+                                                                                                    ^^^^^^^^^^^^^^^
+AttributeError: 'AnonymousUserMixin' object has no attribute 'id'
+ERROR:app:Exception on /view/903 [GET]
+Traceback (most recent call last):
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 2073, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1518, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1516, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\venv\Lib\site-packages\flask\app.py", line 1502, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**req.view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\app.py", line 959, in view_os
+    cursor.execute('SELECT id FROM notifications WHERE user_id = ? AND os_id = ? AND is_read = 0', (current_user.id, id))
+                                                                                                    ^^^^^^^^^^^^^^^
+AttributeError: 'AnonymousUserMixin' object has no attribute 'id'
+[2025-03-31 09:13:18,782] INFO in app: Notificações carregadas para o usuário 68: 197 notificações encontradas.
+INFO:app:Notificações carregadas para o usuário 68: 197 notificações encontradas.
+Traceback (most recent call last):
+  File "E:\SISTEMAS EM PRODUÇÃO\SISTEMA OS\SQL SERVER - PROGRAMA OS - JB\app.py", line 25, in <module>
+    from flask_mail import Mail, Message
+ModuleNotFoundError: No module named 'flask_mail'
